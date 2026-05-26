@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.E. Nuestra Señora del Socavón 2 - Oruro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #b71c1c; 
+            --secondary-color: #0d47a1; 
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            scroll-behavior: smooth;
+        }
+
+        .navbar-custom {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand img {
+            max-height: 50px;
+        }
+        .nav-link {
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+        .btn-intranet {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .btn-intranet:hover {
+            background-color: #8b0000;
+            color: white;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(183, 28, 28, 0.85), rgba(13, 71, 161, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1920') no-repeat center center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            background: white;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 300px;
+            width: 100%;
+        }
+
+        .timeline {
+            position: relative;
+            list-style: none;
+            padding: 0;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--secondary-color);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .form-card {
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: none;
+        }
+
+        .list-group-item-descarga {
+            transition: background-color 0.3s;
+            border-left: 4px solid var(--primary-color) !important;
+        }
+        .list-group-item-descarga:hover {
+            background-color: #eee;
+        }
+
+        .footer-institucional {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+        .social-icon {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+        .social-icon:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-mortarboard-fill text-danger fs-2 me-2"></i>
+                <div>
+                    <span class="fw-bold d-block lh-1 text-danger">SOCAVÓN 2</span>
+                    <small class="text-muted style-sm text-uppercase" style="font-size: 10px; letter-spacing: 1px;">Oruro - Bolivia</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#estadisticas">Estadísticas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#admisiones">Admisiones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#comunidad">Recursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-intranet shadow-sm" href="#" onclick="alert('🔒 Redireccionando a la Intranet de Gestión Académica de la U.E. Socavón 2...')"><i class="bi bi-shield-lock-fill me-1"></i> Intranet</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header class="hero-section" id="inicio">
+        <div class="container py-5">
+            <span class="badge bg-white text-danger px-3 py-2 rounded-pill fw-bold mb-3 text-uppercase shadow-sm">Formación Humanística y Técnica (BTH)</span>
+            <h1 class="display-3 fw-bold mb-3">U.E. Nuestra Señora del Socavón 2</h1>
+            <p class="lead mb-4 mx-auto" style="max-width: 700px;">Institución educativa líder en Oruro, comprometida con la excelencia académica, tecnológica y en valores desde 1953 bajo la Orden de los Siervos de María.</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="#admisiones" class="btn btn-light btn-lg px-4 rounded-pill text-danger fw-bold shadow">Admisiones 2026</a>
+                <a href="#estadisticas" class="btn class-bth btn-outline-light btn-lg px-4 rounded-pill">Ver Datos Educativos</a>
+            </div>
+        </div>
+    </header>
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="card stat-card p-4 h-100">
+                        <div class="stat-icon"><i class="bi bi-bookmark-star-fill text-danger"></i></div>
+                        <h4 class="fw-bold">RUE 81230080</h4>
+                        <p class="text-muted mb-0">Unidad Educativa Legalmente constituida, fiscal y de convenio, operando en Oruro.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-card p-4 h-100">
+                        <div class="stat-icon"><i class="bi bi-people-fill text-primary"></i></div>
+                        <h4 class="fw-bold">459 Estudiantes</h4>
+                        <p class="text-muted mb-0">Comunidad educativa activa distribuida en niveles Inicial, Primaria y Secundaria.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-card p-4 h-100">
+                        <div class="stat-icon"><i class="bi bi-tools text-danger"></i></div>
+                        <h4 class="fw-bold">Modelo BTH</h4>
+                        <p class="text-muted mb-0">Bachillerato Técnico Humanístico con menciones en Informática, Gastronomía y Turismo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-5" id="estadisticas">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">Datos de Contexto Nacional y Departamental</span>
+                <h2 class="fw-bold display-6 mt-2">Estadísticas del Sistema Educativo Plurinacional</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">Análisis visual de la matrícula y la implementación del Bachillerato Técnico Humanístico (BTH) bajo el Modelo Educativo Socio-comunitario Productivo.</p>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-lg-6">
+                    <div class="card p-4 shadow-sm border-0 h-100">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill me-2 text-danger"></i>Matrícula Escolar por Departamento (Gestión 2024)</h5>
+                        <div class="chart-container">
+                            <canvas id="chartMatrícula"></canvas>
+                        </div>
+                        <div class="mt-3 p-3 bg-light rounded-3 small text-muted">
+                            <strong>Nota de contexto:</strong> A nivel nacional, la matrícula escolar alcanza un total de 2,927,330 estudiantes, concentrándose mayoritariamente en el eje central (Santa Cruz, La Paz y Cochabamba).
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card p-4 shadow-sm border-0 h-100">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-graph-up-arrow me-2 text-primary"></i>Evolución de la Cobertura e Implementación del BTH (Bolivia)</h5>
+                        <div class="chart-container">
+                            <canvas id="chartBTH"></canvas>
+                        </div>
+                        <div class="mt-3 p-3 bg-light rounded-3 small text-muted">
+                            <strong>Indicador Clave:</strong> Al 2024, el 42.44% de las unidades educativas del país han implementado el BTH de manera efectiva, logrando que un 20.53% de los bachilleres egresen con Título de Técnico Medio.
+                        </div>
+                    </div>
+                </div>
+            </div
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="card p-4 shadow-sm border-0 h-100">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-pie-chart-fill me-2 text-danger"></i>Matrícula en el Departamento de Oruro por Subsistema/Nivel</h5>
+                        <div class="chart-container">
+                            <canvas id="chartOruro"></canvas>
+                        </div>
+                        <div class="mt-3 p-3 bg-light rounded-3 small text-muted">
+                            Oruro cuenta con una matrícula consolidada de 144,285 estudiantes, reflejando una distribución equitativa en el ciclo secundario donde nuestra institution genera un impacto directo.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card p-4 shadow-sm border-0 h-100">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-donut-chart-fill me-2 text-primary"></i>Distribución de Carreras Técnicas y Áreas Productivas</h5>
+                        <div class="chart-container">
+                            <canvas id="chartCarreras"></canvas>
+                        </div>
+                        <div class="mt-3 p-3 bg-light rounded-3 small text-muted">
+                            <strong>Especialidades en Socavón 2:</strong> Centramos la formación en Sistemas Informáticos (18%), Gastronomía (15%) y Turismo/Hotelería (12%), respondiendo a la demanda de la matriz productiva regional.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-5" id="admisiones">
+        <div class="container">
+            <div class="text-center mb-5"><span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">Admisiones 2026</span><h2 class="fw-bold display-6 mt-2">Tu Futuro Comienza Aquí</h2></div>
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <h4 class="fw-bold mb-4"><i class="bi bi-list-ol me-2"></i>Pasos de Inscripción</h4>
+                    <ul class="timeline">
+                        <li class="timeline-item mb-4"><h5><span class="step-number">1</span> Solicitud de Información</h5><p class="text-muted ms-4">Completa el formulario o visítanos en nuestra sede. Recibirás el brochure digital y requisitos.</p></li>
+                        <li class="timeline-item mb-4"><h5><span class="step-number">2</span> Entrevista Familiar</h5><p class="text-muted ms-4">Agendamos una reunión con padres y estudiante para compartir nuestro proyecto educativo.</p></li>
+                        <li class="timeline-item mb-4"><h5><span class="step-number">3</span> Documentación</h5><p class="text-muted ms-4">Entrega de formulario de inscripción, certificado de nacimiento, libreta y cédula de identidad.</p></li>
+                        <li class="timeline-item"><h5><span class="step-number">4</span> Confirmación de Matrícula</h5><p class="text-muted ms-4">¡Bienvenido a la familia Socavón! Revisada la documentación, se confirma el cupo.</p></li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card form-card p-4 bg-light">
+                        <h5 class="fw-bold text-center"><i class="bi bi-send-fill me-2"></i>Solicita Información</h5>
+                        <form novalidate>
+                            <div class="form-floating mb-3"><input type="text" class="form-control" id="nombre" placeholder="Nombre" required><label>Nombre del Padre/Tutor</label></div>
+                            <div class="form-floating mb-3"><input type="email" class="form-control" id="correo" placeholder="Correo" required><label>Correo Electrónico</label></div>
+                            <div class="form-floating mb-3"><input type="tel" class="form-control" id="tel" placeholder="Teléfono" required><label>Teléfono</label></div>
+                            <div class="form-floating mb-4"><select class="form-select" id="nivel" required><option value="" disabled selected></option><option>Inicial</option><option>Primaria</option><option>Secundaria (BTH)</option></select><label>Nivel de Interés</label></div>
+                            <button type="submit" class="btn btn-intranet w-100"><i class="bi bi-whatsapp me-1"></i> Enviar Solicitud</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-5 bg-light" id="comunidad">
+        <div class="container text-center">
+            <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">Comunidad</span>
+            <h2 class="fw-bold display-6 mt-2 mb-4">Recursos y Descargas</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-6">
+                    <div class="list-group shadow-sm rounded-3">
+                        <a href="#" class="list-group-item list-group-item-descarga p-3" onclick="alert('📄 Calendario Escolar 2026')"><i class="bi bi-calendar3 text-danger fs-4 me-2"></i> Calendario Escolar 2026</a>
+                        <a href="#" class="list-group-item list-group-item-descarga p-3" onclick="alert('📋 Lista de Útiles por Nivel')"><i class="bi bi-list-check text-danger fs-4 me-2"></i> Lista de Útiles</a>
+                        <a href="#" class="list-group-item list-group-item-descarga p-3" onclick="alert('📜 Reglamento Interno')"><i class="bi bi-file-earmark-text text-danger fs-4 me-2"></i> Reglamento Interno</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 d-flex align-items-center">
+                    <div class="bg-white p-4 rounded-4 shadow-sm w-100 text-center">
+                        <i class="bi bi-shield-lock-fill text-danger fs-1"></i>
+                        <h5 class="fw-bold">Plataforma de Notas</h5>
+                        <a href="#" class="btn btn-intranet mt-2" onclick="alert('🔒 Intranet Socavón 2')">Ingresar a Intranet</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer-institucional pt-5 pb-3" id="contacto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold">U.E. Nuestra Señora del Socavón 2</h5>
+                    <p><em>"Mente sana, fuerte corazón. ¡Adelante Socavón!"</em></p>
+                    <p class="small">Fundada en 1953 · Orden Siervos de María<br>RUE: 81230080 · 459 estudiantes</p>
+                    <div>
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h6><i class="bi bi-clock"></i> Horarios</h6>
+                    <p class="small">Lunes a Viernes: Doble Turno (BTH)<br>Sábados: Mañana (atención a padres)</p>
+                    <h6><i class="bi bi-geo-alt"></i> Dirección</h6>
+                    <p class="small">Final Calle Adolfo Mier y Bautista<br>Oruro, Bolivia</p>
+                </div>
+                <div class="col-lg-4">
+                    <h6><i class="bi bi-telephone"></i> Contacto</h6>
+                    <p class="small">
+                        <i class="bi bi-whatsapp text-success"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/59174141903" target="_blank" class="text-light">74141903</a><br>
+                        <i class="bi bi-telephone"></i> <strong>Fijo:</strong> 5254439<br>
+                        <i class="bi bi-envelope"></i> admisiones@socavon2.edu.bo
+                    </p>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25 mt-4">
+            <div class="d-flex justify-content-between small text-secondary">
+                <span>© 2026 U.E. Nuestra Señora del Socavón 2. Todos los derechos reservados.</span>
+                <a href="#" class="text-light">Aviso de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            const form = document.querySelector('.form-card form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    if (!form.checkValidity()) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    } else {
+                        e.preventDefault();
+                        alert('✅ Solicitud enviada con éxito. Nos comunicaremos en 48 horas.');
+                        form.reset();
+                        form.classList.remove('was-validated');
+                    }
+                    form.classList.add('was-validated');
+                });
+            }
+        })();
+        document.addEventListener('DOMContentLoaded', function() {
+            new Chart(document.getElementById('chartMatrícula'), {
+                type: 'bar',
+                data: {
+                    labels: ['CHQ', 'LPZ', 'CBB', 'ORU', 'POT', 'TAR', 'SCZ', 'BEN', 'PAN'],
+                    datasets: [{
+                        label: 'Matrícula Total 2024',
+                        data: [144800, 731528, 544729, 144285, 218459, 136161, 832791, 155580, 37445],
+                        backgroundColor: [
+                            '#8b0000', '#0d47a1', '#1565c0', '#b71c1c', '#8b0000',
+                            '#0d47a1', '#1565c0', '#b71c1c', '#8b0000'
+                        ],
+                        borderRadius: 8,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { callback: v => v >= 1000 ? (v / 1000).toFixed(0) + 'K' : v } } }
+                }
+            });
+            new Chart(document.getElementById('chartBTH'), {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025 (Meta)'],
+                    datasets: [{
+                        label: '% Bachilleres con Título Técnico Medio',
+                        data: [14.4, 15.2, 16.8, 18.1, 20.53, 22.17],
+                        borderColor: '#b71c1c',
+                        backgroundColor: 'rgba(183,28,28,0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#b71c1c',
+                    }, {
+                        label: '% U.E. implementando BTH',
+                        data: [30.66, 33.5, 36.2, 39.8, 42.44, 46.33],
+                        borderColor: '#0d47a1',
+                        backgroundColor: 'rgba(13,71,161,0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#0d47a1',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { y: { min: 10, max: 50, ticks: { callback: v => v + '%' } } }
+                }
+            });
+            new Chart(document.getElementById('chartCarreras'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Sistemas Informáticos', 'Gastronomía', 'Turismo y Hotelería', 'Otras carreras BTH'],
+                    datasets: [{
+                        data: [18, 15, 12, 55],
+                        backgroundColor: ['#0d47a1', '#b71c1c', '#1565c0', '#e0e0e0'],
+                        borderWidth: 2,
+                        borderColor: '#fff',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+            new Chart(document.getElementById('chartOruro'), {
+                type: 'pie',
+                data: {
+                    labels: ['Inicial', 'Primaria', 'Secundaria'],
+                    datasets: [{
+                        data: [17563, 64181, 62541],
+                        backgroundColor: ['#e53935', '#b71c1c', '#0d47a1'],
+                        borderWidth: 3,
+                        borderColor: '#fff',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: {
+                            display: true,
+                            text: 'Total: 144,285 estudiantes en Oruro',
+                            font: { size: 13 }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+    
+   
+
+       
+        
